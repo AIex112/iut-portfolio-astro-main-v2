@@ -1,0 +1,119 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Modal from '../../components/Modal';
+import projects from '../../database/projects.json';
+import type { Project } from '../../database/types';
+
+// Le template étant dans pages/projets/[slug].astro , il faut communiquer à astro toutes les pages qui peuvent exister.
+// On génère une page par projet, à partir de son "slug" (ex : /projets/projet-1).
+export function getStaticPaths() {
+	const all = projects as Project[];
+	return all.map((project, index) => ({
+		params: { slug: project.slug },
+		// project, sa position et le projet suivant seront transmis dans les props de la page
+		props: { project, index, next: all[(index + 1) % all.length] },
+	}));
+}
+
+// ici on récupère les props transmises
+const { project, index, next } = Astro.props as { project: Project; index: number; next: Project };
+
+const num = String(index + 1).padStart(2, '0');
+const images = [project.image, ...(project.gallery ?? [])];
+const starVariants = ['', 'w', 'k'];
+const starTilts = [-5, 4, -3];
+
+// Informations pratiques : seules celles qui existent dans le JSON sont affichées
+const meta = ([
+	['Contexte', project.context],
+	['Année', project.year],
+	['Rôle', project.role],
+	['Durée', project.duration],
+] as [string, string | undefined][]).filter(([, v]) => v);
+
+// Le récit : "Le projet" (description) puis défi / solution / résultat s'ils existent
+const blocks = [
+	{ title: 'LE PROJET', sfx: 'WHAM!', text: project.description, cls: '' },
+	{ title: 'LE DÉFI', sfx: 'POW!', text: project.challenge, cls: '' },
+	{ title: 'LA SOLUTION', sfx: 'ZAP!', text: project.solution, cls: 'ac' },
+	{ title: 'LE RÉSULTAT', sfx: 'BOOM!', text: project.result, cls: 'dk' },
+].filter((b) => b.text);
+---
+
+<Layout title={`${project.name} - Mon portfolio`} description={project.description}>
+	<section class="dhero">
+		<div>
+			<a class="back bang" href="/projets">◀ RETOUR AUX PROJETS</a>
+			<div class="no bang slam" style="--r:-2deg">{num}</div>
+			<h1 class="bang slam" style="--r:1deg;--sd:.2s">{project.name}</h1>
+			<div class="anim" style="--d:.5s">
+				{project.technologies.map((techno) => <span class="tag">{techno}</span>)}
+			</div>
+		</div>
+	</section>
+
+	<section class="page dpage rv" data-f="turn">
+		{meta.length > 0 && (
+			<div class="g meta">
+				{meta.map(([label, value], i) => (
+					<div class="pn anim" style={`--d:${i * 0.1}s`}>
+						<small>{label}</small><b>{value}</b>
+					</div>
+				))}
+			</div>
+		)}
+
+		<!-- Captures : Modal est un composant React (agrandissement au clic) -->
+		<div class="g gal">
+			{images.map((src, i) => (
+				<div class={`panelshot anim ${i === 0 ? 'first' : ''}`} style={`--d:${0.1 + i * 0.1}s`}>
+					<span class="capbox">CAPTURE {i + 1}</span>
+					<Modal client:load src={src} alt={`${project.name} – capture ${i + 1}`} />
+				</div>
+			))}
+		</div>
+
+		{blocks.map((b, i) => (
+			<div class={`pn blk anim ${b.cls}`} style={`--d:${i * 0.12}s`}>
+				<span class="sfx bang">{b.sfx}</span>
+				<span class="cap bang">{b.title}</span>
+				<p>{b.text}</p>
+			</div>
+		))}
+
+		{project.stats && project.stats.length > 0 && (
+			<div class="pts">
+				{project.stats.map((s, i) => (
+					<div class={`star anim ${starVariants[i % 3]}`} style={`--d:${i * 0.12}s;--k:${starTilts[i % 3]}`}>
+						<b class="bang">{s.value}</b>{s.label}
+					</div>
+				))}
+			</div>
+		)}
+
+		{project.features && project.features.length > 0 && (
+			<>
+				<h3 class="sub bang">FONCTIONNALITÉS CLÉS</h3>
+				<div class="pills">{project.features.map((f) => <span>{f}</span>)}</div>
+			</>
+		)}
+
+		<h3 class="sub bang">OUTILS UTILISÉS</h3>
+		<div class="pills">{project.technologies.map((t) => <span>{t}</span>)}</div>
+
+		<div class="pn ac blk cta">
+			<div class="bang">UN PROJET COMME CELUI-CI ?</div>
+			<a class="more bang" href="/#contact" style="font-size:26px;padding:2px 22px">ÉCRIS-MOI !</a>
+			{project.link && (
+				<a class="more bang" href={project.link} target="_blank" rel="noopener" style="font-size:26px;padding:2px 22px">VOIR LE PROJET ↗</a>
+			)}
+		</div>
+
+		{next.slug !== project.slug && (
+			<a class="nextp bang" href={`/projets/${next.slug}`}>
+				<small>TOURNER LA PAGE ➜ PROJET SUIVANT</small>{next.name} →
+			</a>
+		)}
+		<div class="pgfoot"><span class="pgno bang">— PROJET {num} —</span><a class="nextpg bang" href="/projets">◀ TOUS LES PROJETS</a></div>
+	</section>
+</Layout>

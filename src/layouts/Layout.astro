@@ -1,0 +1,185 @@
+---
+// Layout commun à toutes les pages : <head>, navigation, pied de page et animations globales.
+import '../styles/global.css';
+import profile from '../database/profile.json';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = `Portfolio de ${profile.name} – ${profile.title}` } = Astro.props;
+const path = Astro.url.pathname;
+
+// "sec" = id de la section sur la page d'accueil (sert à surligner le lien pendant le scroll)
+const links = [
+	{ href: '/#about', label: 'À propos', sec: 'about' },
+	{ href: '/projets', label: 'Projets', on: path.startsWith('/projets') },
+	{ href: '/#skills', label: 'Compétences', sec: 'skills' },
+	{ href: '/#path', label: 'Parcours', sec: 'path' },
+	{ href: '/#contact', label: 'Contact', sec: 'contact' },
+];
+---
+
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" />
+		<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+		<!-- Intro du livre : uniquement sur l'accueil, une fois par visite, et pas si l'animation est réduite -->
+		<script is:inline>
+			try {
+				if (location.pathname === '/' && !location.hash && !sessionStorage.getItem('seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.documentElement.classList.add('intro', 'hold');
+				}
+			} catch (e) {}
+		</script>
+	</head>
+	<body>
+		<div id="bar"></div>
+
+		<header id="nav">
+			<a class="brand bang" href="/">{profile.name}</a>
+			<nav>
+				{links.map((l) => (
+					<a href={l.href} data-sec={l.sec} class:list={[{ on: l.on }]}>{l.label}</a>
+				))}
+			</nav>
+		</header>
+
+		<main>
+			<!-- Slot est un espace destiné à recevoir le contenu du tag <Layout> -->
+			<slot />
+		</main>
+
+		<footer class="end">
+			<div class="bang">À SUIVRE…</div>
+			<p>© {new Date().getFullYear()} {profile.name} – Portfolio · <a href="#" style="color:var(--acc)">Haut de page</a></p>
+		</footer>
+
+		<script>
+			// Animations globales du site (JavaScript natif, aucune dépendance).
+			const root = document.documentElement;
+			const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) =>
+				Array.from(r.querySelectorAll<T>(s));
+			const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			// Texte qui s'écrit lettre par lettre (data-t="mon texte")
+			function type(el: HTMLElement) {
+				if (el.dataset.done) return;
+				el.dataset.done = '1';
+				const t = el.dataset.t ?? '';
+				if (calm) { el.textContent = t; return; }
+				let i = 0;
+				const id = setInterval(() => {
+					el.textContent = t.slice(0, ++i);
+					if (i >= t.length) clearInterval(id);
+				}, 26);
+			}
+			// Compteurs qui montent jusqu'à data-to
+			function count(el: HTMLElement) {
+				if (el.dataset.done) return;
+				el.dataset.done = '1';
+				const to = Number(el.dataset.to ?? 0);
+				if (calm || to <= 0) { el.textContent = String(to); return; }
+				let n = 0;
+				const id = setInterval(() => {
+					el.textContent = String(++n);
+					if (n >= to) clearInterval(id);
+				}, Math.max(25, 900 / to));
+			}
+			const withSelf = (t: HTMLElement, sel: string) => [...$$(sel, t), ...(t.matches(sel) ? [t] : [])];
+
+			// Apparition des éléments .rv quand ils entrent à l'écran.
+			// Les pages (.page) utilisent un seuil à 0 car elles peuvent être plus hautes que l'écran :
+			// elles ne font que se tourner, leurs contenus s'animent ensuite chacun à leur tour.
+			const make = (opts: IntersectionObserverInit) => {
+				const obs = new IntersectionObserver((entries) => {
+					for (const e of entries) {
+						if (!e.isIntersecting) continue;
+						const t = e.target as HTMLElement;
+						t.classList.add('in');
+						obs.unobserve(t);
+						if (t.classList.contains('page')) continue;
+						withSelf(t, '[data-t]').forEach(type);
+						withSelf(t, '.cnt').forEach(count);
+						if (t.classList.contains('tilt')) setTimeout(() => t.classList.add('done'), 900);
+					}
+				}, opts);
+				return obs;
+			};
+			const ioItem = make({ threshold: 0.15 });
+			const ioPage = make({ threshold: 0, rootMargin: '0px 0px -18% 0px' });
+			// On observe aussi les éléments ajoutés plus tard (composants React)
+			const scan = () =>
+				$$('.rv:not([data-o])').forEach((el) => {
+					el.dataset.o = '1';
+					(el.classList.contains('page') ? ioPage : ioItem).observe(el);
+				});
+			scan();
+			new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+
+			// Texte de la couverture : démarre quand l'intro du livre est terminée
+			const startCover = () =>
+				$$('[data-t][data-delay]').forEach((el) => setTimeout(() => type(el), Number(el.dataset.delay)));
+			if (root.classList.contains('hold')) {
+				const mo = new MutationObserver(() => {
+					if (!root.classList.contains('hold')) { mo.disconnect(); startCover(); }
+				});
+				mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+			} else {
+				startCover();
+			}
+
+			// Lien de navigation actif pendant le scroll (page d'accueil)
+			const links = $$<HTMLAnchorElement>('#nav nav a[data-sec]');
+			const so = new IntersectionObserver(
+				(es) => es.forEach((e) => {
+					if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.dataset.sec === (e.target as HTMLElement).id));
+				}),
+				{ threshold: 0.2 },
+			);
+			$$('section.page[id]').forEach((s) => so.observe(s));
+
+			// Barre de progression
+			const bar = document.querySelector<HTMLElement>('#bar');
+			addEventListener('scroll', () => {
+				const h = document.documentElement;
+				if (bar) bar.style.width = (scrollY / Math.max(1, h.scrollHeight - innerHeight)) * 100 + '%';
+			}, { passive: true });
+
+			// Inclinaison 3D des cartes .tilt
+			let last: HTMLElement | null = null;
+			document.addEventListener('pointermove', (e) => {
+				const c = (e.target as Element).closest<HTMLElement>('.tilt.done');
+				if (last && last !== c) { last.style.setProperty('--rx', '0deg'); last.style.setProperty('--ry', '0deg'); }
+				last = c;
+				if (!c || e.pointerType === 'touch') return;
+				const r = c.getBoundingClientRect();
+				c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 10 + 'deg');
+				c.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 10 + 'deg');
+			});
+
+			// Effets sonores de comics au clic
+			const WORDS = ['POW!', 'BAM!', 'ZAP!', 'WHAM!', 'BOOM!', 'CRAC!'];
+			document.addEventListener('click', (e) => {
+				if (calm || (e.target as Element).closest('input,textarea,a,select,#intro')) return;
+				const b = document.createElement('span');
+				b.className = 'burst';
+				b.textContent = WORDS[Math.floor(Math.random() * WORDS.length)];
+				b.style.left = e.clientX + 'px';
+				b.style.top = e.clientY + 'px';
+				b.style.setProperty('--a', Math.random() * 30 - 15 + 'deg');
+				document.body.appendChild(b);
+				setTimeout(() => b.remove(), 750);
+			});
+		</script>
+	</body>
+</html>

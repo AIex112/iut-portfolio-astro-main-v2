@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectGrid from '../../components/ProjectGrid';
+import projectsData from '../../database/projects.json';
+import type { Project } from '../../database/types';
+
+const projects = projectsData as Project[];
+---
+
+<Layout title="Projets - Mon portfolio">
+	<section class="page rv" data-f="turn">
+		<h1 class="chap bang rv" data-f="r">MES PROJETS</h1>
+		<p class="kick rv" data-f="r" style="--d:.1s">Toutes les missions. Filtre par technologie, puis clique sur un projet pour tout savoir !</p>
+		<!-- ProjectGrid est un composant React : client:load l'envoie au navigateur pour que les filtres fonctionnent -->
+		<ProjectGrid client:load projects={projects} filter />
+		<div class="pgfoot"><span class="pgno bang">— {projects.length} PROJETS —</span><a class="nextpg bang" href="/">◀ RETOUR À L’ACCUEIL</a></div>
+	</section>
+</Layout>

@@ -1,0 +1,56 @@
+[
+    {
+        "slug": "projet-1",
+        "name": "Projet 1",
+        "description": "Courte description du premier projet.",
+        "image": "https://placehold.co/600x400?text=Projet+1",
+        "technologies": ["HTML", "CSS"],
+        "year": "2025",
+        "context": "SAÉ (exemple)",
+        "role": "Intégration et design",
+        "duration": "3 semaines",
+        "challenge": "Expliquez ici le problème de départ : quel était le besoin, pour qui, avec quelles contraintes ?",
+        "solution": "Expliquez ici ce que vous avez conçu ou développé pour y répondre, et pourquoi ces choix.",
+        "result": "Expliquez ici ce que ça a donné : ce que vous avez appris, les retours obtenus, la note, etc.",
+        "stats": [
+            { "value": "100 %", "label": "responsive" },
+            { "value": "3", "label": "semaines" },
+            { "value": "98/100", "label": "score Lighthouse" }
+        ],
+        "features": ["Maquette Figma", "Intégration responsive", "Animations CSS"]
+    },
+    {
+        "slug": "projet-2",
+        "name": "Projet 2",
+        "description": "Courte description du deuxième projet.",
+        "image": "https://placehold.co/600x400?text=Projet+2",
+        "technologies": ["JavaScript"],
+        "year": "2025",
+        "context": "Projet personnel (exemple)",
+        "role": "Développement",
+        "duration": "2 semaines",
+        "challenge": "Le défi de ce projet : à remplacer par votre propre texte.",
+        "solution": "La solution apportée : à remplacer par votre propre texte.",
+        "result": "Le résultat obtenu : à remplacer par votre propre texte.",
+        "features": ["Interactions en JavaScript", "Sauvegarde locale", "Interface accessible"]
+    },
+    {
+        "slug": "projet-3",
+        "name": "Projet 3",
+        "description": "Courte description du troisième projet.",
+        "image": "https://placehold.co/600x400?text=Projet+3",
+        "technologies": ["PHP", "MySQL"],
+        "year": "2024",
+        "context": "SAÉ (exemple)",
+        "role": "Développement back-end",
+        "duration": "4 semaines",
+        "challenge": "Le défi de ce projet : à remplacer par votre propre texte.",
+        "solution": "La solution apportée : à remplacer par votre propre texte.",
+        "result": "Le résultat obtenu : à remplacer par votre propre texte.",
+        "stats": [
+            { "value": "4", "label": "tables SQL" },
+            { "value": "12", "label": "pages dynamiques" }
+        ],
+        "features": ["Base de données MySQL", "Formulaires sécurisés", "Espace d'administration"]
+    }
+]

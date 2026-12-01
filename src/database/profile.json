@@ -1,0 +1,24 @@
+{
+    "name": "Alexandre Guichon",
+    "title": "Étudiant·e en BUT MMI",
+    "coverBubble": "Psst… tourne la page, l’histoire commence juste en dessous !",
+    "aboutBubble": "Salut ! Je suis Alexandre, et j’adore créer des expériences web qui claquent.",
+    "bio": [
+        "Présentez-vous ici : votre formation (BUT MMI), ce qui vous passionne et votre façon de travailler.",
+        "Ajoutez un second paragraphe : vos projets favoris, vos objectifs (alternance, poursuite d’études, stage…)."
+    ],
+    "photo": "",
+    "stats": [
+        { "value": 3, "label": "années de BUT" },
+        { "value": 10, "label": "projets réalisés" },
+        { "value": 5, "label": "technologies" }
+    ],
+    "hobbies": ["Comics", "Jeux vidéo", "Cinéma", "Musique"],
+    "learning": ["React", "Motion design", "Accessibilité", "Montage vidéo"],
+    "contactBubble": "Une alternance, un stage, un projet ? Écris-moi, je réponds vite !",
+    "email": "alexandreguichonpro@gmail.com",
+    "links": [
+        { "label": "LinkedIn", "text": "linkedin.com/in/alexandreguichon", "url": "https://linkedin.com" },
+        { "label": "GitHub", "text": "github.com/alexandreguichon", "url": "https://github.com" }
+    ]
+}

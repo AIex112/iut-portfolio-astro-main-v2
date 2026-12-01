@@ -1,0 +1,238 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectGrid from '../components/ProjectGrid';
+import SkillCards from '../components/SkillCards';
+import projectsData from '../database/projects.json';
+import skills from '../database/skills.json';
+import parcours from '../database/parcours.json';
+import profile from '../database/profile.json';
+import type { Project } from '../database/types';
+
+const projects = projectsData as Project[];
+const episodeVariants = ['dk', '', 'ac', 'rd'];
+
+// Données calculées pour la couverture du comics (tout vient de profile.json)
+const firstName = profile.name.split(/\s+/)[0];
+const initials = profile.name.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 3).toUpperCase();
+const now = new Date();
+const year = now.getFullYear();
+const month = now.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '').toUpperCase();
+const toc = [['À propos', 2], ['Projets', 3], ['Compétences', 4], ['Parcours', 5], ['Contact', 6]];
+const starVariants = ['', 'w', 'k'];
+const starTilts = [-5, 4, -3];
+---
+
+<Layout title={`Accueil - ${profile.name}`}>
+	<!-- INTRO : le comics qui s'ouvre (affichée une fois par visite, voir Layout.astro).
+	     Chaque feuille (.bk) a un recto et un verso (.face / .face.verso) ; à l'ouverture elles tournent l'une après l'autre. -->
+	<div id="intro">
+		<div class="ifx" aria-hidden="true"><span class="bang">POW!</span><span class="bang">ZAP!</span><span class="bang">WHAM!</span><span class="bang">BOOM!</span></div>
+		<div class="stage">
+			<div id="book" class="book" role="button" tabindex="0" aria-label="Ouvrir le comics">
+				<!-- Page 1 : la première planche (reste à droite une fois ouvert) -->
+				<div class="bk base">
+					<div class="face p1">
+						<div class="ip ip1"><span class="capbox">Il était une fois…</span></div>
+						<div class="ip ip2"><span class="ibub">Salut, moi c’est {firstName} !</span></div>
+						<div class="ip ip3"><span class="bang">C’EST<br />PARTI !</span></div>
+						<span class="folio">1</span>
+					</div>
+				</div>
+				<!-- Feuille 2 : recto = planche, verso = sommaire (reste à gauche une fois ouvert) -->
+				<div class="bk leaf l2" style="--z:1px">
+					<div class="face pg b"><i></i><i></i><i></i><i></i><i></i><span class="folio">3</span></div>
+					<div class="face verso toc">
+						<div class="own"><small>Ce comics appartient à</small><b class="bang">{profile.name}</b></div>
+						<div class="toc-t bang">SOMMAIRE</div>
+						<ol>{toc.map(([label, n]) => <li><span>{label}</span><b>{n}</b></li>)}</ol>
+						<div class="toc-ad">« Chaque projet est une nouvelle aventure. »</div>
+					</div>
+				</div>
+				<!-- Feuille 1 : deux planches qui défilent -->
+				<div class="bk leaf l1" style="--z:2px">
+					<div class="face pg"><i></i><i></i><i></i><i></i><i></i><span class="folio">5</span></div>
+					<div class="face verso pg b"><i></i><i></i><i></i><i></i><i></i><span class="folio">4</span></div>
+				</div>
+				<!-- Couverture -->
+				<div class="bk front" style="--z:3px">
+					<div class="face cv">
+						<div class="cv-corner"><b class="bang">N°1</b>{month}<br />{year}</div>
+						<div class="cv-mast bang"><small>MON</small>PORTFOLIO</div>
+						<div class="cv-tag bang">{profile.title}</div>
+						<div class="cv-art">
+							<span class="cv-moon"></span>
+							<div class="cv-emblem bang"><span>{initials}</span></div>
+							<span class="cv-city"></span>
+						</div>
+						<div class="cv-band bang">{profile.name}</div>
+						<span class="cv-staple s1"></span><span class="cv-staple s2"></span>
+					</div>
+					<div class="face verso icv"></div>
+				</div>
+			</div>
+			<div class="bshadow"></div>
+		</div>
+		<p class="hint bang">CLIQUE POUR OUVRIR LE COMICS !</p>
+		<button type="button" id="skip" class="skip">Passer l’intro ▸</button>
+	</div>
+	<div id="burst"><b class="bang">BAM !</b></div>
+
+	<!-- COUVERTURE -->
+	<section class="cover" id="top">
+		<div class="sun"></div>
+		<div class="city" aria-hidden="true"></div>
+		<div class="pricebox bang"><b>N°1</b><span>{month} {year}</span></div>
+		<div class="issue bang">ÉDITION SPÉCIALE</div>
+		<h1 class="ttl bang"><span class="w1">MON</span><span class="w2">PORTFOLIO</span></h1>
+		<div class="name bang">{profile.name} – {profile.title}</div>
+		<div class="bub"><span data-t={profile.coverBubble} data-delay="1700"></span></div>
+		<a class="scroll bang" href="#about">▼ TOURNER LA PAGE ▼</a>
+	</section>
+
+	<!-- PAGE 1 : À PROPOS -->
+	<section class="page rv" data-f="turn" id="about">
+		<h2 class="chap bang rv" data-f="l">CHAPITRE 1 · À PROPOS</h2>
+		<p class="kick rv" data-f="l" style="--d:.1s">Qui se cache derrière le masque ?</p>
+		<div class="g pa">
+			<div class="pn pa-photo speed shade rv tilt" data-f="l">
+				<span class="capbox">Pendant ce temps, à l’IUT…</span>
+				{profile.photo ? <img src={profile.photo} alt={profile.name} /> : <span class="ph bang">PHOTO</span>}
+				<div class="bub"><span data-t={profile.aboutBubble}></span></div>
+			</div>
+			<div class="pn pa-bio ac rv" data-f="r">
+				<span class="capbox" style="background:#fff">Le héros</span>
+				<span class="sfx bang">POW!</span>
+				{profile.bio.map((p) => <p>{p}</p>)}
+			</div>
+		</div>
+		<div class="pa-stats">
+			{profile.stats.map((s, i) => (
+				<div class={`star rv ${starVariants[i % 3]}`} data-f="z" style={`--d:${i * 0.12}s;--k:${starTilts[i % 3]}`}>
+					<b class="bang cnt" data-to={s.value}>0</b>{s.label}
+				</div>
+			))}
+		</div>
+		<h3 class="sub bang rv" data-f="u">HORS DU CODE</h3>
+		<div class="pills rv" data-f="u">{profile.hobbies.map((h) => <span>{h}</span>)}</div>
+		<div class="pgfoot"><span class="pgno bang">— 1 —</span><a class="nextpg bang" href="#projects">TOURNER LA PAGE ➜</a></div>
+	</section>
+
+	<!-- PAGE 2 : PROJETS (aperçu des 3 premiers) -->
+	<section class="page rv" data-f="turn" id="projects">
+		<h2 class="chap bang rv" data-f="r">CHAPITRE 2 · PROJETS</h2>
+		<p class="kick rv" data-f="r" style="--d:.1s">Les missions les plus explosives. Clique sur un projet pour tout savoir !</p>
+		<ProjectGrid client:load projects={projects} limit={3} />
+		<p style="margin-top:22px;text-align:center">
+			<a class="more bang" href="/projets" style="font-size:26px;padding:2px 22px">VOIR TOUS LES PROJETS →</a>
+		</p>
+		<div class="pgfoot"><span class="pgno bang">— 2 —</span><a class="nextpg bang" href="#skills">TOURNER LA PAGE ➜</a></div>
+	</section>
+
+	<!-- PAGE 3 : COMPÉTENCES -->
+	<section class="page rv" data-f="turn" id="skills">
+		<h2 class="chap bang rv" data-f="l">CHAPITRE 3 · COMPÉTENCES</h2>
+		<p class="kick rv" data-f="l" style="--d:.1s">Mes super-pouvoirs. Retourne les cartes pour en savoir plus !</p>
+		<SkillCards client:load skills={skills} />
+		<h3 class="sub bang rv" data-f="u">EN COURS D’APPRENTISSAGE</h3>
+		<div class="pills rv" data-f="u">{profile.learning.map((l) => <span>{l}</span>)}</div>
+		<div class="pgfoot"><span class="pgno bang">— 3 —</span><a class="nextpg bang" href="#path">TOURNER LA PAGE ➜</a></div>
+	</section>
+
+	<!-- PAGE 4 : PARCOURS -->
+	<section class="page rv" data-f="turn" id="path">
+		<h2 class="chap bang rv" data-f="r">CHAPITRE 4 · PARCOURS</h2>
+		<p class="kick rv" data-f="r" style="--d:.1s">Auparavant, dans les épisodes précédents… Clique pour les détails !</p>
+		<div class="strip">
+			{parcours.map((e, i) => (
+				<div class={`pn ep rv ${episodeVariants[i % episodeVariants.length]}`} data-f={i % 2 ? 'r' : 'l'}>
+					<span class="n bang">ÉPISODE {parcours.length - i}</span>
+					<h3 class="bang">{e.title}</h3>
+					<em>{e.period} · {e.place}</em>
+					<p>{e.text}</p>
+					<details>
+						<summary class="more bang">PLUS D’INFOS ＋</summary>
+						<div class="det">
+							<b>MISSIONS</b>
+							<ul>{e.missions.map((m) => <li>{m}</li>)}</ul>
+							<b>CE QUE J’EN RETIENS</b>
+							<p>{e.retenu}</p>
+						</div>
+					</details>
+				</div>
+			))}
+		</div>
+		<div class="pgfoot"><span class="pgno bang">— 4 —</span><a class="nextpg bang" href="#contact">TOURNER LA PAGE ➜</a></div>
+	</section>
+
+	<!-- PAGE 5 : CONTACT -->
+	<section class="page rv" data-f="turn" id="contact">
+		<h2 class="chap bang rv" data-f="l">CHAPITRE 5 · CONTACT</h2>
+		<p class="kick rv" data-f="l" style="--d:.1s">Une mission à me confier ?</p>
+		<div class="g ct">
+			<div class="pn ac rv" data-f="l">
+				<span class="sfx bang" style="color:#fff">POW!</span>
+				<h3 class="bang">ÉCRIS-MOI !</h3>
+				<form id="contact-form" data-email={profile.email}>
+					<label>Nom<input name="n" required /></label>
+					<label>E-mail<input type="email" name="e" required /></label>
+					<label>Message<textarea name="m" rows="5" required></textarea></label>
+					<button class="send bang" type="submit">ENVOYER !</button>
+				</form>
+			</div>
+			<div class="g" style="align-content:start">
+				<div class="bub s rv" data-f="r"><span data-t={profile.contactBubble}></span></div>
+				<div class="pn dk rv" data-f="r" style="--d:.1s">
+					<p><b>E-mail</b><br /><a href={`mailto:${profile.email}`} style="color:var(--acc)">{profile.email}</a></p>
+					{profile.links.map((l, i) => (
+						<p style={i === profile.links.length - 1 ? 'margin:0' : ''}>
+							<b>{l.label}</b><br /><a href={l.url} target="_blank" rel="noopener" style="color:var(--acc)">{l.text}</a>
+						</p>
+					))}
+				</div>
+			</div>
+		</div>
+		<div class="pgfoot"><span class="pgno bang">— 5 —</span><a class="nextpg bang" href="#top">◀ RETOUR À LA COUVERTURE</a></div>
+	</section>
+
+	<script>
+		// Le formulaire ouvre le logiciel de mail (le site n'a pas de serveur pour recevoir les messages).
+		const form = document.querySelector<HTMLFormElement>('#contact-form');
+		form?.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const d = new FormData(form);
+			const subject = encodeURIComponent(`Message de ${d.get('n')}`);
+			const body = encodeURIComponent(`${d.get('m')}\n\n${d.get('e')}`);
+			location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+		});
+
+		// Intro : le comics s'ouvre, les pages défilent, la première planche s'affiche, "BAM !", puis la couverture du site.
+		const root = document.documentElement;
+		const intro = document.querySelector<HTMLElement>('#intro');
+		const book = document.querySelector<HTMLElement>('#book');
+		const burst = document.querySelector<HTMLElement>('#burst');
+		let started = false;
+
+		function finish() {
+			root.classList.remove('hold', 'intro');
+			try { sessionStorage.setItem('seen', '1'); } catch {}
+		}
+		function openBook() {
+			if (started) return;
+			started = true;
+			book?.classList.add('open');
+			intro?.classList.add('opening');
+			setTimeout(() => {
+				intro?.classList.add('out');
+				burst?.classList.add('go');
+				root.classList.remove('hold'); // la couverture démarre ses animations
+			}, 2300);
+			setTimeout(() => {
+				burst?.classList.remove('go');
+				finish();
+			}, 3500);
+		}
+		book?.addEventListener('click', openBook);
+		book?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(); } });
+		document.querySelector('#skip')?.addEventListener('click', () => { started = true; finish(); });
+	</script>
+</Layout>

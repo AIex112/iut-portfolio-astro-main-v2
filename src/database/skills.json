@@ -1,0 +1,8 @@
+[
+    { "symbol": "</>", "name": "HTML", "text": "Structure sémantique et accessible" },
+    { "symbol": "{ }", "name": "CSS", "text": "Mises en page, responsive et animations" },
+    { "symbol": "JS", "name": "JavaScript", "text": "Interactions et logique côté navigateur" },
+    { "symbol": "⚛", "name": "React", "text": "Interfaces par composants" },
+    { "symbol": "TW", "name": "Tailwind", "text": "Mise en forme rapide avec des classes utilitaires" },
+    { "symbol": "UI", "name": "Figma", "text": "Maquettes et prototypes" }
+]

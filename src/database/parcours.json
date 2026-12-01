@@ -1,0 +1,26 @@
+[
+    {
+        "title": "BUT MMI – 2e année",
+        "period": "2025 – 2026",
+        "place": "IUT",
+        "text": "Spécialisation, projets en équipe et recherche d’alternance ou de stage.",
+        "missions": ["Projets de développement web en groupe.", "Création de contenus et de maquettes.", "Préparation du stage ou de l’alternance."],
+        "retenu": "Travailler en équipe et tenir un projet de A à Z."
+    },
+    {
+        "title": "BUT MMI – 1re année",
+        "period": "2024 – 2025",
+        "place": "IUT",
+        "text": "Découverte des métiers du multimédia : web, design, audiovisuel, communication.",
+        "missions": ["Premières intégrations HTML / CSS.", "Initiation à JavaScript et au design d’interface.", "Projets de communication et d’audiovisuel."],
+        "retenu": "Les bases solides du web et de la création numérique."
+    },
+    {
+        "title": "Baccalauréat",
+        "period": "2024",
+        "place": "Lycée",
+        "text": "Précisez votre filière et votre mention.",
+        "missions": ["Spécialités choisies.", "Projet personnel ou option marquante."],
+        "retenu": "Le goût de créer et de comprendre comment les choses fonctionnent."
+    }
+]

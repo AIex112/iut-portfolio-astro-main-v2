@@ -1,11 +1,11 @@
 {
     "name": "Alexandre Guichon",
-    "title": "Étudiant·e en BUT MMI",
+    "title": "Étudiant en BUT MMI",
     "coverBubble": "Psst… tourne la page, l’histoire commence juste en dessous !",
     "aboutBubble": "Salut ! Je suis Alexandre, et j’adore créer des expériences web qui claquent.",
     "bio": [
-        "Présentez-vous ici : votre formation (BUT MMI), ce qui vous passionne et votre façon de travailler.",
-        "Ajoutez un second paragraphe : vos projets favoris, vos objectifs (alternance, poursuite d’études, stage…)."
+        "Étudiant en BUT MMI, je navigue entre le développement web et le design. Ce qui me motive, c’est de transformer une idée en une interface claire, vivante et agréable à utiliser, en soignant autant le code que les détails visuels.",
+        "J’aime les projets où l’on construit quelque chose de A à Z, seul ou en équipe. Aujourd’hui, je cherche une alternance ou un stage pour continuer à progresser sur des projets concrets."
     ],
     "photo": "",
     "stats": [

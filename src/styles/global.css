@@ -296,11 +296,14 @@ html.hold .cover, html.hold .cover *, html.hold .cover::before { animation-play-
 /* ---------- COMPÉTENCES : cartes de super-pouvoirs (React) ---------- */
 .sk { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; }
 .fc { --c: var(--blue); perspective: 800px; height: 210px; cursor: pointer; background: none; padding: 0; border: 0; display: block; width: 100%; font: inherit; color: inherit; }
-.fc:nth-child(3n+2) { --c: var(--red); }
-.fc:nth-child(3n) { --c: var(--ink); }
+.fc-wrap:nth-child(3n+2) .fc { --c: var(--red); }
+.fc-wrap:nth-child(3n) .fc { --c: var(--ink); }
 .fi { position: relative; display: block; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,1.3,.4,1); }
 .fc.flip .fi { transform: rotateY(180deg); }
-@media (hover: hover) { .fc:hover .fi { transform: rotateY(180deg); } }
+/* au survol, la carte se soulève un peu pour inviter au clic (le retournement se fait au clic) */
+@media (hover: hover) { .fc:not(.flip):hover .fi { transform: rotateY(-14deg) translateY(-4px); } }
+.fc:focus-visible { outline: 4px solid var(--red); outline-offset: 4px; }
+.fc .b .back-hint { position: absolute; bottom: 8px; left: 0; right: 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
 .fc .f, .fc .b { position: absolute; inset: 0; border: 4px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 34px 12px 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 5px 5px 0 var(--ink); }
 .fc .f::before, .fc .b::before { position: absolute; top: 0; left: 0; right: 0; font-family: var(--font-bang); letter-spacing: .08em; font-size: 15px; padding: 3px 0 1px; border-bottom: 3px solid var(--ink); }
 .fc .f { background: var(--white) radial-gradient(rgba(0,0,0,.07) 22%, transparent 24%) 0 0 / 8px 8px; }
